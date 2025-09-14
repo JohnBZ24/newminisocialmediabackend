@@ -1,0 +1,18 @@
+import dotenv from "dotenv";
+import express from "express";
+import bodyParser from "body-parser";
+import connect from "./src/config/database.js";
+import userRoute from "./src/user/user.routes.js";
+import { authenticateJwt } from "./src/user/authenticator.js";
+
+dotenv.config();
+const app = express();
+const { json, urlencoded } = bodyParser;
+app.use(urlencoded({ extended: false })); //parses html to js object
+connect();
+app.use(json());
+app.use("/user", userRoute);
+app.use("/", authenticateJwt);
+app.listen(process.env.PORT || 3000, () => {
+  console.log(" listening on port 3000");
+});
