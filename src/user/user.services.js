@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import pkg from "jsonwebtoken";
 import AppError from "../../utils/error/appError.js";
 import * as userException from "./user.error.js";
+import pageModel from "../pagesModule/page.model.js";
 
 dotenv.config();
 const { hash, compare } = bcrypt;
@@ -28,6 +29,10 @@ class userService {
       email: reqBody.email,
       Name: reqBody.name,
       password: hashedPass,
+    }).save();
+    await new pageModel({
+      name: `${reqBody.name}`,
+      headerInfo: `this is ${reqBody.name} official page`,
     }).save();
     return nuser;
   }
